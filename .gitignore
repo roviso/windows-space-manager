@@ -1,0 +1,15 @@
+# Build output (start.ps1 build / package)
+bin/
+obj/
+dist/
+*.old
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+
+# Local tooling
+.claude/settings.local.json

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Manager</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+	<aside class="rail" aria-label="Drives and navigation">
+		<div class="brand">
+			<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="15" height="26" rx="2.5"/><rect x="20" y="3" width="9" height="12" rx="2.5"/><rect x="20" y="17" width="9" height="12" rx="2.5" class="hot"/></svg>
+			<div><div class="brand-name">Space Manager</div><div class="brand-sub" id="brandSub">Windows</div></div>
+		</div>
+		<div class="rail-label">Drives</div>
+		<div id="drives" class="drives"></div>
+		<div id="engine" class="engine"></div>
+		<nav id="nav" class="nav" aria-label="Views"></nav>
+		<div class="rail-foot">
+			<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme"></button>
+			<span class="muted tiny" id="ver"></span>
+		</div>
+	</aside>
+
+	<div class="main">
+		<header class="top">
+			<form class="pathbar" id="pathForm" autocomplete="off">
+				<button class="icon-btn" id="up" type="button" aria-label="Up one folder"></button>
+				<label class="sr" for="path">Folder path</label>
+				<input id="path" spellcheck="false" placeholder="C:\Users\...">
+				<button class="btn" type="submit">Open</button>
+			</form>
+			<div class="quick" id="quick"></div>
+			<button class="jobs-pill" id="jobsBtn" type="button" aria-label="Background jobs"></button>
+		</header>
+		<nav class="crumbs" id="crumbs" aria-label="Breadcrumbs"></nav>
+		<section class="hero" id="hero" aria-live="polite"></section>
+		<main id="view" class="view"></main>
+	</div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Background jobs">
+	<header><span>Background jobs</span><button class="icon-btn" id="closeJobs" type="button" aria-label="Close"></button></header>
+	<div id="jobsBody" class="drawer-body"></div>
+</aside>
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="/app.js"></script>
+</body>
+</html>

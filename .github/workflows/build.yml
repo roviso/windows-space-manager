@@ -1,0 +1,50 @@
+name: build
+
+# Every push / PR: build, self-test, package (portable exe + installer as workflow artifacts).
+# Pushing a tag like v1.2.0: the same, then a GitHub Release with both files attached.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build and self-test
+        run: |
+          ./scripts/start.ps1 build
+          ./scripts/test.ps1
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Package
+        run: ./scripts/start.ps1 package $(if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { '' })
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-space-manager
+          path: dist/*.exe
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem dist -Filter *.exe).FullName
+          gh release create $env:GITHUB_REF_NAME @files --title "Windows Space Manager $env:GITHUB_REF_NAME" --generate-notes
